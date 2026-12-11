@@ -172,3 +172,11 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 - Estrutura inicial do projeto.
 - CLI com `quickstart`, `plugins` e `run`.
 - Plugin de exemplo `RandomTrader`.
+
+### Documentation — internationalisation (proposed)
+
+- Provide English and Brazilian Portuguese versions of the README, contribution guidelines, security policy and code of conduct.
+- Add bilingual API and reproducibility guides and an English validation notebook.
+- Align citation metadata with the software paper title and include the author's ORCID.
+- Add the JOSS manuscript and architecture figure for author review.
+- Preserve the Portuguese public API, original validation notebook and historical experimental artefacts.
