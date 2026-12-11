@@ -2,32 +2,24 @@ cff-version: 1.2.0
 message: >-
   If you use MercadoLab in research, teaching, or derived software,
   please cite this software using the metadata below.
-title: "MercadoLab: a Python framework for agent-based artificial financial market scenarios"
+title: "MercadoLab: A Python Framework for Agent-Based Artificial Financial Markets"
 abstract: >-
-  MercadoLab is a Python framework for building artificial financial market
-  scenarios based on agents. It provides reusable components for assets,
+  MercadoLab is a Python framework for building agent-based artificial
+  financial market scenarios. It provides reusable components for assets,
   participants, portfolios, positions, orders, transactions, order books,
   markets, and discrete-time simulations. The current core includes a basic
   limit order book with price-time priority, while agent behavior and
   order-generation policies remain external to the framework. This separation
   supports extensibility, controlled experimentation, and reproducibility.
-  —
-  MercadoLab é uma framework em Python para construção de cenários de mercados
-  financeiros artificiais baseados em agentes. Ela fornece componentes
-  reutilizáveis para ativos, participantes, carteiras, posições, ordens,
-  transações, livros de ofertas, mercados e simulações em tempo discreto. O
-  núcleo atual inclui um livro de ofertas básico com prioridade preço-tempo,
-  enquanto o comportamento dos agentes e as políticas de geração de ordens
-  permanecem externos à framework. Essa separação favorece extensibilidade,
-  experimentação controlada e reprodutibilidade.
 type: software
 authors:
-  - family-names: "Sanches de Jesus"
-    given-names: "Raphael Mauricio"
+  - family-names: "Mauricio Sanches de Jesus"
+    given-names: "Raphael"
     email: "raphael.mauricio@gmail.com"
+    orcid: "https://orcid.org/0009-0003-3755-2423"
 repository-code: "https://github.com/Hargenx/mercadolab"
 url: "https://github.com/Hargenx/mercadolab"
-license: "MIT"
+license: MIT
 version: "0.2.0"
 keywords:
   - agent-based modeling
