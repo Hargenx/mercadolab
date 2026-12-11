@@ -1,278 +1,134 @@
 # Contributing to MercadoLab
 
-Obrigado por considerar contribuir com o **MercadoLab**.
+[English](CONTRIBUTING.md) | [Português (Brasil)](CONTRIBUTING.pt-BR.md)
 
-Este projeto busca oferecer uma base **clara**, **extensível** e **reproduzível** para a criação de cenários de mercados artificiais baseados em agentes. Para manter essa proposta consistente ao longo do tempo, contribuições precisam respeitar alguns princípios arquiteturais e de qualidade.
+Thank you for considering a contribution to **MercadoLab**. The project aims to provide a clear, extensible and reproducible foundation for agent-based artificial market scenarios. Contributions should respect the architectural and quality principles below.
 
----
+## Fundamental principles
 
-## Princípios fundamentais
+1. MercadoLab provides a basic, explicit microstructure, currently based on a price-time priority order book.
+2. The core must not prescribe trading strategies or participant behaviour.
+3. The core should remain small, clear, extensible and independent of experimental scenarios.
+4. The public API, internal implementation and scenarios should retain distinct responsibilities.
+5. Experimental changes must preserve or document their reproducibility conditions.
 
-Toda contribuição deve preservar os seguintes princípios:
+Specific strategies, behavioural rules and experimental hypotheses belong outside the core: in `src/mercadolab/scenarios/`, clearly identified academic examples or complementary packages built on the public API.
 
-1. **O MercadoLab fornece uma microestrutura básica e explícita**, atualmente baseada em livro de ofertas com prioridade preço-tempo.
-2. **O núcleo não deve impor estratégias de negociação ou comportamentos específicos aos participantes.**
-3. **O núcleo deve permanecer pequeno, claro, extensível e independente dos cenários experimentais.**
-4. **API pública, implementação interna e cenários devem manter responsabilidades separadas.**
-5. **Mudanças experimentais devem preservar ou documentar suas condições de reprodutibilidade.**
-
-Contribuições que implementem estratégias específicas, regras comportamentais ou hipóteses de um experimento devem permanecer fora do núcleo. Dependendo de sua finalidade, elas podem ser apresentadas como:
-
-- um cenário em `src/mercadolab/scenarios/`;
-- um exemplo acadêmico claramente identificado;
-- ou um pacote complementar construído sobre a API pública.
-
----
-
-## Estrutura do repositório
-
-A estrutura pode evoluir com o projeto, mas em geral o repositório segue esta organização:
+## Repository structure
 
 ```text
 mercadolab/
-├── .github/workflows/            # integração contínua e publicação
-├── assets/                       # recursos visuais da documentação
+├── .github/workflows/    # continuous integration and publishing
+├── assets/               # documentation assets
+├── docs/                 # English and Brazilian Portuguese guides
+├── notebooks/            # executable research notebooks
+├── paper/                # software paper manuscript
 ├── src/mercadolab/
-│   ├── api/                      # componentes públicos do domínio
-│   ├── scenarios/                # cenários e exemplos executáveis
-│   └── tests/                    # testes automatizados
+│   ├── api/              # public domain components
+│   ├── scenarios/        # executable scenarios and examples
+│   └── tests/            # automated tests
 ├── README.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
-└── pyproject.toml                # configuração do pacote e ferramentas
+└── pyproject.toml        # packaging and tool configuration
 ```
 
----
+Explain the motivation, architectural impact and relationship to MercadoLab's design whenever changing this structure.
 
-Se sua contribuição altera a organização estrutural do projeto, explique claramente:
+## Accepted contributions
 
-- o motivo da mudança;
-- o impacto arquitetural;
-- e como a alteração se relaciona com a identidade do MercadoLab.
+Contributions are especially welcome in the following areas:
 
----
+- clarity and consistency of the public API;
+- domain contracts, validation and docstrings;
+- order processing, matching and financial settlement;
+- temporal coordination and reproducibility;
+- automated tests;
+- documentation and executable examples;
+- reference scenarios separate from the core;
+- optional metrics collection and export;
+- performance improvements supported by objective evidence.
 
-## Tipos de contribuição aceitos
+## Changes requiring special care
 
-São especialmente bem-vindas contribuições que melhorem:
+Pay particular attention to classes and enumerations in `src/mercadolab/api/`, order processing and matching, cash and positions and average acquisition prices, simulation time, public exports in `__init__.py`, and package restructuring or removal of legacy code. Explain what changed, why it was necessary, its effect on API and behaviour, the tests demonstrating it and any accompanying example, documentation or changelog changes.
 
-- clareza e consistência da API pública;
-- contratos, validações e docstrings dos componentes de domínio;
-- processamento de ordens, pareamento e liquidação patrimonial;
-- coordenação temporal e reprodutibilidade;
-- testes automatizados;
-- documentação e exemplos executáveis;
-- cenários de referência que permaneçam separados do núcleo;
-- coleta e exportação opcional de métricas;
-- desempenho, quando acompanhado de evidência objetiva.
+## Coding guidelines
 
----
+### General style
 
-## Mudanças que exigem mais cuidado
+- Write modern, readable Python.
+- Use `snake_case` for functions and methods, `PascalCase` for classes.
+- Choose clear, consistent domain names; avoid mixed naming styles in a module.
+- Preserve existing Portuguese public identifiers unless an intentional breaking change is justified and documented.
 
-Mudanças nas seguintes áreas exigem atenção especial:
+### Clarity and responsibility
 
-- classes e enumerações em `src/mercadolab/api/`;
-- processamento de ordens e regras de pareamento;
-- atualização de caixa, posições e preço médio;
-- avanço temporal da simulação;
-- superfície pública exposta pelos arquivos `__init__.py`;
-- estrutura do pacote e remoção de código legado.
-
-Se sua contribuição alterar um desses pontos, explique claramente:
-
-- o que mudou;
-- por que a mudança é necessária;
-- qual é o impacto na API e no comportamento existente;
-- quais testes demonstram o novo comportamento;
-- e se exemplos, documentação ou `CHANGELOG.md` também foram atualizados.
-
----
-
-## Diretrizes de código
-
-### Estilo geral
-
-- Use **Python moderno e legível**.
-- Prefira `snake_case` para funções e métodos.
-- Use `PascalCase` para classes.
-- Mantenha nomes claros e consistentes com o domínio do projeto.
-- Evite misturar estilos de nomenclatura no mesmo módulo.
-
-### Clareza e responsabilidade
-
-- Cada classe ou função deve ter uma responsabilidade clara.
-- Evite acoplamento desnecessário entre camadas.
-- Se um comportamento pertence a um cenário específico, ele provavelmente não deve entrar no núcleo do pacote.
+Each class or function should have a clear responsibility. Avoid unnecessary coupling between layers. Scenario-specific behaviour normally belongs outside the core.
 
 ### Docstrings
 
-- Mantenha docstrings em classes e métodos públicos.
-- Prefira docstrings curtas, objetivas e informativas.
-- A docstring deve explicar a intenção do elemento, não repetir trivialmente o nome.
+Document public classes and methods. Prefer concise, informative docstrings explaining intent rather than restating names. For new international documentation, use clear English and preserve the meaning of existing contracts.
 
-### Tipagem
+### Typing
 
-- Use type hints sempre que possível.
-- Prefira assinaturas explícitas e estáveis.
-- Se uma mudança de typing alterar a API pública, documente isso.
+Use type hints whenever possible. Prefer explicit, stable signatures. Document typing changes that affect the public API.
 
----
+## Core and execution rules
 
-## Regras para o núcleo e o fluxo de execução
+Changes to market processing must preserve or document price-time priority; maintain consistent orders, trades, cash and positions; avoid undocumented side effects; preserve documented reproducibility conditions; and update tests and examples when behaviour changes. Optimisations must not reduce clarity without technical justification and objective evidence of benefit.
 
-Mudanças no processamento do mercado devem:
+## Tests and quality checks
 
-- preservar ou documentar as regras de prioridade preço-tempo;
-- manter consistentes ordens, transações, caixa e posições;
-- evitar efeitos colaterais que não estejam explícitos na API;
-- preservar as condições documentadas de reprodutibilidade;
-- atualizar testes e exemplos quando houver mudança de comportamento.
-
-Otimizações não devem reduzir a clareza do núcleo sem uma justificativa técnica e uma medição objetiva do benefício.
-
----
-
-## Testes e verificações de qualidade
-
-Toda contribuição relevante deve incluir ou atualizar testes.
-
-As principais verificações do projeto são:
+Install the project in editable mode with development dependencies:
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 mypy
 ```
 
-Prioridades da suíte:
+Relevant contributions must add or update tests. Priorities are unit tests of domain contracts, integration tests across books, market, portfolios and simulation, regression tests for fixed bugs, and reproducibility tests for deterministic scenarios. A changed observable behaviour must be tested alongside the invariants that should remain valid.
 
-1. testes unitários para contratos e validações do domínio;
-2. testes de integração entre livro, mercado, carteiras e simulação;
-3. testes de regressão para falhas corrigidas;
-4. testes de reprodutibilidade para cenários determinísticos.
+## Performance and measurement
 
-Se uma contribuição mudar um comportamento observável, a suíte deve demonstrar tanto o novo resultado quanto os invariantes que continuam válidos.
+Performance claims require reproducible evidence: compared revisions, configuration, scenario size, number of repetitions, execution environment, and before/after results. Benchmarks are not required for every contribution, but are needed when performance is part of the justification.
 
----
+## Examples and scenarios
 
-## Desempenho e medições
+Examples should be short, executable, consistent with the current API, and illustrate the role of the core and execution layer. More specific scenarios may be accepted if optional, clearly identified, separate from the core's economic assumptions and not disruptive to the public package interface.
 
-Contribuições com alegações de melhoria de desempenho devem apresentar evidências reproduzíveis, contendo:
+## Public API
 
-- versão do código comparada;
-- configuração utilizada;
-- tamanho do cenário;
-- quantidade de repetições;
-- ambiente de execução;
-- resultados antes e depois.
+The scenario-building API is concentrated in `src/mercadolab/api/` and explicitly exported symbols in `__init__.py`. Modules in `src/mercadolab/scenarios/` are reference scenarios, not part of the stable public interface.
 
-O projeto não exige benchmark para toda contribuição. Medições são necessárias quando desempenho for parte da justificativa da mudança.
+Adding, removing or renaming public classes, enums, methods or attributes, changing signatures, validation or observable outcomes, or modifying exports requires justification, associated tests, updated examples and documentation, migration instructions for incompatibilities and a `CHANGELOG.md` entry.
 
----
+## Changelog
 
-## Exemplos e cenários
+Record meaningful changes, particularly to the public API, matching rules, portfolio updates, temporal coordination, reproducibility, architecture and usage documentation. Preserve existing historical entries.
 
-Exemplos devem:
+## Submitting a contribution
 
-- ser curtos;
-- ser executáveis;
-- refletir a API atual do projeto;
-- ajudar o usuário a entender o papel do núcleo e da camada de execução.
+Include a summary, motivation, affected files, public API impact, test impact, documentation impact and relevant additional notes in the pull request. For support or ordinary bug reports, open a [GitHub issue](https://github.com/Hargenx/mercadolab/issues) with the commit, Python version, operating system, expected/observed behaviour and a minimal example. Security reports must follow [SECURITY.md](SECURITY.md).
 
-Cenários mais específicos podem ser aceitos desde que:
+## Contributions likely to be declined
 
-- não imponham uma teoria ao núcleo;
-- fiquem claramente identificados como opcionais;
-- não desorganizem a superfície pública do pacote.
+- experimental strategies or behaviours coupled to the core;
+- matching changes without behavioural tests;
+- changes that leave cash, positions, orders and trades inconsistent;
+- public API breakage without justification and migration documentation;
+- premature abstractions without a demonstrable use case;
+- pseudo-random scenarios without a documented seed or configuration;
+- unsupported performance claims;
+- large changes without architectural impact documentation.
 
----
+## Discussions and suggestions
 
-## API pública
+For questions about architecture, core scope, optional scenarios versus core components, naming or refactoring impact, open an issue before a pull request. This helps maintain consistency and avoid rework.
 
-A API destinada à construção de cenários está concentrada em `src/mercadolab/api/` e nos símbolos explicitamente exportados pelos arquivos `__init__.py`.
+## Code of conduct
 
-Os módulos em `src/mercadolab/scenarios/` são cenários de referência e não fazem parte da superfície pública estável.
-
-Se uma contribuição:
-
-- adicionar, remover ou renomear uma classe, enumeração, método ou atributo público;
-- alterar uma assinatura existente;
-- modificar validações ou resultados observáveis;
-- ou mudar símbolos exportados por um arquivo `__init__.py`;
-
-ela deve:
-
-- justificar a mudança;
-- atualizar os testes relacionados;
-- atualizar exemplos e documentação;
-- registrar incompatibilidades e instruções de migração;
-- e incluir a alteração no `CHANGELOG.md`.
-
----
-
-## CHANGELOG
-
-Mudanças relevantes devem ser registradas no `CHANGELOG.md`, especialmente quando envolverem:
-
-- API pública;
-- processamento de ordens ou regras de pareamento;
-- atualização patrimonial;
-- coordenação temporal;
-- reprodutibilidade;
-- arquitetura do projeto;
-- documentação de uso.
-
----
-
-## Como abrir uma contribuição
-
-Ao abrir uma PR, tente incluir:
-
-- **Resumo da mudança**
-- **Motivação**
-- **Arquivos afetados**
-- **Impacto na API pública**
-- **Impacto em testes**
-- **Impacto em documentação**
-- **Observações adicionais**, se houver
-
----
-
-## O que provavelmente será recusado
-
-Contribuições com alta chance de rejeição incluem:
-
-- estratégias ou comportamentos experimentais acoplados ao núcleo;
-- alterações nas regras de pareamento sem testes que demonstrem o comportamento;
-- mudanças que deixem caixa, posições, ordens e transações inconsistentes;
-- quebra de API pública sem justificativa e documentação de migração;
-- abstrações prematuras ou sem caso de uso demonstrável;
-- cenários pseudoaleatórios sem seed ou configuração experimental explícita;
-- alegações de desempenho sem evidência reproduzível;
-- mudanças grandes sem documentação do impacto arquitetural.
-
----
-
-## Discussões e sugestões
-
-Se você tiver dúvida sobre:
-
-- arquitetura;
-- escopo do núcleo;
-- cenário opcional vs componente central;
-- nomeação;
-- ou impacto de uma refatoração;
-
-abra uma issue antes da PR.
-
-Isso ajuda a manter o projeto coerente e evita retrabalho.
-
----
-
-## Código de conduta
-
-Ao contribuir, siga também o [Código de Conduta](CODE_OF_CONDUCT.md).
-
-Obrigado por ajudar a tornar o MercadoLab mais claro, consistente e útil para pesquisa, ensino e experimentação.
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Thank you for helping make MercadoLab clearer, more consistent and useful for research, teaching and experimentation.
