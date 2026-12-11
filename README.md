@@ -1,32 +1,30 @@
 # MercadoLab
 
-![Logo da Framework](./assets/img/file.svg "MercadoLab")
+[English](README.md) | [Português (Brasil)](README.pt-BR.md)
 
-**Framework em Python para construção de cenários de mercados artificiais baseados em agentes.**
-
-O MercadoLab fornece um núcleo de domínio enxuto para modelar instrumentos negociáveis, participantes, ordens, transações, livros de ofertas, mercado e simulação temporal. A implementação atual oferece uma microestrutura básica com prioridade preço-tempo, sem impor uma teoria comportamental ou estratégia de decisão aos participantes.
-
-A proposta da framework é simples: **oferecer a infraestrutura para que outros desenvolvam seus próprios cenários de mercados artificiais**, como mercados de FIIs, criptoativos, ações ou cenários híbridos, mantendo em aberto o comportamento dos agentes, as políticas externas de geração de ordens e as hipóteses experimentais.
+![MercadoLab](./assets/img/file.svg "MercadoLab")
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 
----
+**A Python framework for constructing agent-based artificial financial market scenarios.**
 
-## ✨ Destaques
+MercadoLab provides a lightweight domain core for modelling tradable instruments, participants, orders, trades, order books, markets and discrete-time simulation. The current implementation offers a basic price-time priority microstructure without imposing a behavioural theory or trading strategy on participants.
 
-- **Núcleo de domínio explícito**: `Ativo`, `Tempo`, `Investidor`, `Carteira`, `Posicao`, `Ordem`, `Transacao`, `LivroDeOfertas`, `Mercado` e `Simulacao`.
-- **Simulação neutra**: a framework coordena tempo e submissão de ordens sem impor estratégias ou políticas de decisão.
-- **Microestrutura explícita**: oferece livro de ofertas com prioridade preço-tempo, processamento de ordens e liquidação integrada às carteiras.
-- **Foco em extensibilidade**: adequada para pesquisa, ensino, prototipação e experimentação.
-- **Arquitetura modular**: separa claramente domínio, negociação e orquestração temporal.
-- **Exemplos executáveis**: inclui exemplos mínimos e de simulação anual para demonstrar o uso da framework.
+The purpose of the framework is to **provide the infrastructure for researchers and developers to construct their own artificial market scenarios**, including Brazilian real estate investment funds (FIIs), cryptoassets, equities or hybrid scenarios, while leaving agent behaviour, external order-generation policies and experimental hypotheses open.
 
----
+## Highlights
 
-## 🚀 Instalação
+- **Explicit domain core:** `Ativo`, `Tempo`, `Investidor`, `Carteira`, `Posicao`, `Ordem`, `Transacao`, `LivroDeOfertas`, `Mercado` and `Simulacao`.
+- **Behaviour-neutral simulation:** coordinates time and order submission without prescribing decision policies.
+- **Explicit microstructure:** a price-time priority order book, order processing and settlement integrated with portfolios.
+- **Extensibility:** suitable for research, teaching, prototyping and experimentation.
+- **Modular architecture:** separates domain objects, trading and temporal coordination.
+- **Executable examples:** minimal and annual simulations demonstrate use of the framework.
 
-O MercadoLab ainda não está publicado no PyPI. A versão atual deve ser instalada diretamente a partir do repositório.
+## Installation
+
+MercadoLab is not currently published on PyPI. Install it from the repository using Python 3.11 or later.
 
 ```bash
 git clone https://github.com/Hargenx/mercadolab.git
@@ -34,38 +32,36 @@ cd mercadolab
 python -m pip install .
 ```
 
-### Desenvolvimento local
+### Local development
 
-Para instalar o projeto em modo editável com as ferramentas de desenvolvimento:
+Install in editable mode with development tools:
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
----
+## Framework core
 
-## 🧱 Núcleo da framework
+The current core comprises ten public classes. Identifiers remain in Portuguese to preserve the existing API and experimental compatibility.
 
-O núcleo atual da framework é composto pelas seguintes classes públicas:
+| Class | Responsibility |
+|---|---|
+| `Ativo` | Tradable instrument |
+| `Tempo` | Discrete simulation time |
+| `Investidor` | Market participant |
+| `Carteira` | Cash and holdings of a participant |
+| `Posicao` | Quantity held and average acquisition price |
+| `Ordem` | Buy or sell instruction |
+| `Transacao` | Execution between compatible orders |
+| `LivroDeOfertas` | Active orders for an asset |
+| `Mercado` | Registered assets, order books, trade history and order submission |
+| `Simulacao` | Temporal coordination and controlled submission to the market |
 
-- `Ativo`: representa o instrumento negociável.
-- `Tempo`: representa o instante discreto da simulação.
-- `Investidor`: representa o participante do mercado.
-- `Carteira`: representa o estado patrimonial do participante.
-- `Posicao`: representa a quantidade mantida de um ativo.
-- `Ordem`: representa a instrução de compra ou venda.
-- `Transacao`: representa a execução entre ordens compatíveis.
-- `LivroDeOfertas`: organiza as ordens ativas de um ativo.
-- `Mercado`: agrega ativos, livros e transações, além de processar submissão de ordens.
-- `Simulacao`: coordena o avanço temporal e a submissão controlada de ordens ao mercado.
+These components provide a reusable basis for building scenarios without binding the core to a particular economic theory or agent strategy. See the [API guide](docs/en/api.md).
 
-Essas classes formam uma base reutilizável para construção de cenários específicos sem acoplar o núcleo a uma teoria econômica ou microestrutura única.
+## Minimal example
 
----
-
-## 🧪 Exemplo mínimo de uso
-
-````python
+```python
 from decimal import Decimal
 
 from mercadolab.api.ativo import Ativo, TipoAtivo
@@ -77,44 +73,44 @@ from mercadolab.api.posicao import Posicao
 from mercadolab.api.simulacao import Simulacao
 from mercadolab.api.tempo import Tempo
 
-# 1. Criar ativo
+# 1. Create an asset
 fii = Ativo(
     ticker="XPML11",
     tipo=TipoAtivo.FII,
-    nome="FII Exemplo XPML11",
+    nome="Example FII XPML11",
     moeda="BRL",
     tick_size=Decimal("0.01"),
     lote_padrao=1,
 )
 
-# 2. Criar mercado e adicionar ativo
-mercado = Mercado(nome="Mercado FII Exemplo")
+# 2. Create a market and register the asset
+mercado = Mercado(nome="Example FII market")
 mercado.adicionar_ativo(fii)
 
-# 3. Criar investidores
+# 3. Create investors
 comprador = Investidor(
-    nome="Comprador",
+    nome="Buyer",
     carteira=Carteira(caixa=Decimal("10000.00")),
 )
 
 vendedor = Investidor(
-    nome="Vendedor",
+    nome="Seller",
     carteira=Carteira(caixa=Decimal("0.00")),
 )
 
-# 4. Dar posição inicial ao vendedor
+# 4. Assign the seller an initial position
 vendedor.carteira.posicoes[fii.ticker] = Posicao(
     ativo=fii,
     quantidade=10,
     preco_medio=Decimal("100.00"),
 )
 
-# 5. Criar simulação
+# 5. Create a simulation
 sim = Simulacao(mercado=mercado, tempo_atual=Tempo(tick=0))
 sim.adicionar_investidor(comprador)
 sim.adicionar_investidor(vendedor)
 
-# 6. Criar ordens no mesmo tick
+# 6. Create orders in the same tick
 ordem_venda = vendedor.emitir_ordem(
     ativo=fii,
     lado=LadoOrdem.VENDA,
@@ -133,11 +129,11 @@ ordem_compra = comprador.emitir_ordem(
     preco_limite=Decimal("105.00"),
 )
 
-# 7. Executar um tick
+# 7. Execute one tick
 transacoes = sim.executar_tick([ordem_venda, ordem_compra])
 
-print("Tempo atual após o tick:", sim.tempo_atual)
-print("Quantidade de transações:", len(transacoes))
+print("Current time after the tick:", sim.tempo_atual)
+print("Number of trades:", len(transacoes))
 
 for t in transacoes:
     print(
@@ -147,193 +143,98 @@ for t in transacoes:
         t.valor_total,
     )
 
-print("Caixa comprador:", comprador.carteira.caixa)
-print("Caixa vendedor:", vendedor.carteira.caixa)
-print("Posição comprador:", comprador.carteira.obter_posicao(fii))
-print("Posição vendedor:", vendedor.carteira.obter_posicao(fii))
-````
+print("Buyer cash:", comprador.carteira.caixa)
+print("Seller cash:", vendedor.carteira.caixa)
+print("Buyer position:", comprador.carteira.obter_posicao(fii))
+print("Seller position:", vendedor.carteira.obter_posicao(fii))
+```
 
-Esse exemplo demonstra o fluxo mínimo ponta a ponta:
+This example demonstrates the end-to-end flow: asset creation, market registration, order issuance, trade execution and portfolio updates. The buyer pays BRL 525.00 for five units, leaving BRL 9,475.00 in cash; the seller receives BRL 525.00 and retains five units.
 
-- criação de ativo;
-- criação de mercado;
-- emissão de ordens;
-- execução de transação;
-- atualização patrimonial.
+## More complete example
 
----
+The repository includes a simplified annual simulation with multiple investors in [`src/mercadolab/scenarios/exemplo_simulacao_anual.py`](src/mercadolab/scenarios/exemplo_simulacao_anual.py). It demonstrates multiple participants, external order generation, 252 simulation ticks, transactions, traded value and final portfolio state without prescribing internal strategies.
 
-## 📈 Exemplo mais completo
+### Running the examples
 
-O repositório inclui uma simulação anual simplificada com múltiplos investidores em:
+After installing in editable mode, run the examples as package modules:
 
-````text
-mercadolab/scenarios/exemplo_simulacao_anual.py
-````
-
-Esse exemplo demonstra:
-
-- múltiplos participantes;
-- geração externa de ordens;
-- 252 ticks de simulação;
-- transações, volume e estado patrimonial final;
-- uso da framework sem impor estratégias internas.
-
-### Execução dos exemplos
-
-Após instalar o projeto em modo editável, os exemplos podem ser executados como módulos do pacote:
-
-````bash
+```bash
 python -m mercadolab.scenarios.exemplo_minimo_fii
 python -m mercadolab.scenarios.exemplo_simulacao_anual
-````
+python -m mercadolab.scenarios.exemplo_coleta_metricas
+```
 
----
+For plots, install the plotting dependencies and run:
 
-### Notebook executável no Google Colab
+```bash
+python -m pip install -e ".[plot]"
+python -m mercadolab.scenarios.exemplo_graficos_metricas
+```
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Hargenx/mercadolab/blob/main/notebooks/validacao_mercadolab.ipynb)
+### Executable Google Colab notebook
 
-O notebook executa a validação da API pública, a suíte automatizada, o cenário mínimo, o cenário anual, a coleta de métricas e a geração de gráficos. A execução fixa o commit de referência e compara o SHA-256 do CSV entre duas execuções.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Hargenx/mercadolab/blob/main/notebooks/validacao_mercadolab.en.ipynb) (English) · [Original Portuguese notebook](notebooks/validacao_mercadolab.ipynb)
 
-A reprodutibilidade também foi verificada entre Windows e Google Colab, produzindo 11.243 transações, volume financeiro total de `2031928.00` e o mesmo SHA-256 para o CSV.
+The notebook checks the public API, runs the automated suite and minimal example, generates annual metrics and plots, and compares SHA-256 hashes of two CSV-generation runs. Colab pins the reference source revision; local execution uses the checked-out revision and records it. The project previously documented matching results and CSV hashes on Windows and Colab: 11,243 trades and total simulated traded value of BRL 2,031,928.00. See the [reproduction guide](docs/en/reproducibility.md) for the exact revisions and scope of evidence.
 
----
+## Design philosophy
 
-## 🧭 Filosofia de projeto
+MercadoLab is a **construction toolkit**, not a closed market model. It supplies infrastructure rather than ready-made strategies, coordinates simulation time without prescribing agent behaviour, processes orders and trades without fixing an economic theory, and permits different scenarios on a common conceptual foundation.
 
-O MercadoLab foi projetado para ser uma **ferramenta de construção**, não um modelo fechado de mercado.
+This core can be used for FII markets, cryptoasset markets, equity markets, synthetic academic scenarios and experimental prototypes with customised microstructures. The last may require extending or replacing the default execution rules.
 
-Isso significa que a framework:
+## What the framework leaves open
 
-- **fornece infraestrutura**, não estratégias prontas;
-- **mantém a simulação temporal**, mas não impõe comportamento dos agentes;
-- **processa ordens e transações**, mas não fixa uma única teoria econômica;
-- **permite diferentes mercados** sobre a mesma base conceitual.
+The framework does not prescribe agent decision strategies, mandatory investor subclasses, a universal price-formation model, a single economic theory, a fixed set of scenarios or a mandatory concurrency policy. These choices belong to the researcher or developer. The supplied market mechanism itself uses the documented resting-order execution price and price-time rules.
 
-Assim, o mesmo núcleo pode ser utilizado para:
+## Concurrency and reproducibility
 
-- mercados de FIIs;
-- mercados de criptoativos;
-- mercados de ações;
-- cenários acadêmicos sintéticos;
-- protótipos experimentais com microestruturas customizadas.
+The default execution path is serial. `Simulacao` advances time; `Mercado` processes orders and settles trades. Within a tick, orders are submitted in list order. The book ranks orders by price and submission tick, preserving insertion order for ties through Python's stable sort. Active limit orders can remain in the book; unfilled market-order quantities expire.
 
----
+In the annual reference scenario, the random seed is reset before each run. The same code, configuration and seed produce repeatable aggregate output in the documented setup; an automated test compares the console output of two runs. The optional `Simulacao.coletar_ordens` interface can collect orders through a thread pool, but matching and settlement remain serial. Concurrent use of a shared pseudo-random generator may change the order of random draws even with a fixed seed. Experiments should document how random streams and order sequences are controlled.
 
-## 🧠 O que a framework deixa em aberto
+## Scientific motivation
 
-Por escolha arquitetural, o MercadoLab **não impõe**:
+Artificial market implementations often combine microstructure, execution policies, agent behaviour and experimental hypotheses in the same code. This coupling can limit reuse and controlled comparisons. MercadoLab provides a basic, explicit price-time priority mechanism while keeping behavioural choices in user-defined scenarios.
 
-- estratégias de decisão dos agentes;
-- subclasses obrigatórias de investidores;
-- uma única política de formação de preço;
-- uma única teoria econômica;
-- um conjunto fixo de cenários;
-- uma única política de concorrência.
+The architecture distinguishes trading and portfolio settlement, temporal coordination, external order generation, and behavioural and experimental hypotheses. This separation supports reproducibility, extensibility, architectural clarity, scenario comparisons, teaching and research. The software originated in master's research at the Graduate Program in Informatics (PPGI), Federal University of Rio de Janeiro (UFRJ), Brazil. The reference scenario demonstrates software operation; it is not a calibrated market model.
 
-Essas decisões pertencem ao desenvolvedor ou pesquisador que utiliza a framework.
+## Tests
 
----
+Automated tests cover asset creation, order issuance and validation, order-book organisation, market submission, trade generation, portfolio updates, advancement of simulation time and repeatability of the annual example.
 
-## ⚙️ Concorrência e reprodutibilidade
+```bash
+python -m pytest
+```
 
-A execução atual do MercadoLab é serial. A classe `Simulacao` coordena o avanço temporal, enquanto o `Mercado` processa as ordens e atualiza o estado patrimonial dos participantes.
-
-No cenário anual de referência, a seed é centralizada e reinicializada antes de cada execução. Considerando a mesma versão do código, configuração e seed, duas execuções completas produzem a mesma saída. Esse comportamento é verificado automaticamente pelo teste de reprodutibilidade.
-
-A concorrência não integra o fluxo padrão atual. Ela poderá ser explorada futuramente na geração ou coleta externa de ordens, sem alterar a neutralidade do núcleo em relação às estratégias dos agentes.
-
-Caso uma execução concorrente utilize geradores pseudoaleatórios compartilhados, a seed fixa isoladamente pode não garantir resultados idênticos, pois a ordem de consumo dos valores pode variar entre as tarefas. Por isso, qualquer implementação concorrente deverá explicitar seus mecanismos de determinismo e reprodutibilidade experimental.
-
----
-
-## 🔬 Motivação científica
-
-Implementações de mercados artificiais frequentemente acoplam, no mesmo código, microestrutura, políticas de execução, comportamentos específicos de agentes e hipóteses experimentais. Esse acoplamento pode limitar a reutilização do software e dificultar a comparação controlada entre cenários.
-
-O MercadoLab adota uma microestrutura básica e explícita, baseada em livro de ofertas com prioridade preço-tempo, enquanto mantém separadas as decisões comportamentais que pertencem aos cenários construídos pelo usuário.
-
-Essa arquitetura distingue:
-
-- **infraestrutura de negociação e atualização patrimonial**
-- **orquestração temporal da simulação**
-- **políticas externas de geração de ordens**
-- **hipóteses comportamentais e experimentais**
-
-Essa separação favorece:
-
-- reprodutibilidade;
-- extensibilidade;
-- clareza arquitetural;
-- comparação entre cenários;
-- uso em ensino e pesquisa.
-
----
-
-## ✅ Testes
-
-O núcleo atual da framework já pode ser validado por testes automatizados cobrindo, entre outros pontos:
-
-- criação de ativos;
-- emissão e validação de ordens;
-- organização do livro de ofertas;
-- submissão ao mercado;
-- geração de transações;
-- atualização patrimonial;
-- avanço temporal da simulação;
-- reprodutibilidade do cenário anual com a mesma seed.
-
-Execução da suíte:
-
-````bash
-pytest
-````
-
----
-
-## 🧰 Desenvolvimento
+## Development
 
 - Lint: `ruff check .`
-- Testes: `pytest`
-- Tipagem do núcleo: `mypy`
+- Tests: `pytest`
+- Static type checking of the core: `mypy`
 
----
+## Roadmap
 
-## 🗺️ Roadmap
+- [ ] Expand examples of framework use.
+- [ ] Formalise extension contracts for strategies and agents.
+- [ ] Add reference scenarios without coupling them to the core.
+- [ ] Expand documentation for notebooks and Google Colab.
+- [ ] Develop optional concurrent order collection further.
+- [ ] Expand metrics collection for experimental analysis.
 
-- [ ] ampliar exemplos de uso da framework
-- [ ] formalizar contratos de extensão para estratégias e agentes
-- [ ] adicionar cenários de referência sem contaminar o núcleo
-- [ ] expandir documentação de integração com notebooks e Google Colab
-- [ ] evoluir o suporte opcional à coleta concorrente de ordens
-- [ ] ampliar coleta de métricas para análise experimental
+## Contributing
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md). Open [GitHub Issues](https://github.com/Hargenx/mercadolab/issues) for ordinary questions, suggestions and reproducible bug reports. Report security concerns privately as described in the policy.
 
-## 🤝 Contribuindo
+## License
 
-Veja [![CONTRIBUTING](https://img.shields.io/badge/CONTRIBUTING-grey?logo=git)](CONTRIBUTING.md) e nosso [![Code of Conduct](https://img.shields.io/badge/CODE%20OF%20CONDUCT-grey?logo=git)](CODE_OF_CONDUCT.md).
-Sugestões, dúvidas e discussões podem ser abertas via Issues no GitHub.  
+Distributed under the MIT license. See [LICENSE](LICENSE).
 
----
+## Citation
 
-## 📜 Licença
+Citation metadata is available in [CITATION.cff](CITATION.cff). Use GitHub's **Cite this repository** feature to obtain citation formats such as BibTeX and APA. When citing experimental results, specify the exact version and commit. The [software paper](paper/paper.md) is a manuscript in preparation for submission, not a published article.
 
-Distribuído sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+## Changelog
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
----
-
-## 📚 Citação
-
-Os metadados acadêmicos do projeto estão disponíveis em [`CITATION.cff`](CITATION.cff).
-
-No GitHub, use a opção **Cite this repository** para gerar a referência em formatos como BibTeX e APA. Ao citar resultados experimentais, informe também o commit ou a versão exata do MercadoLab utilizada.
-
----
-
-## 📝 Changelog
-
-O histórico de versões e mudanças arquiteturais do projeto está disponível em [`CHANGELOG.md`](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) for the version history and architectural changes.
