@@ -8,7 +8,8 @@ tags:
   - limit order book
   - research software
 authors:
-  - name: Raphael Mauricio Sanches de Jesus
+  - given-names: Raphael
+    surname: Mauricio Sanches de Jesus
     orcid: 0009-0003-3755-2423
     affiliation: 1
 affiliations:
@@ -20,7 +21,7 @@ bibliography: paper.bib
 
 # Summary
 
-MercadoLab is an open-source Python framework for constructing agent-based artificial financial market scenarios. It combines a discrete-time simulation interface with a central limit order book for each registered asset, price-time priority, partial trade execution, and explicit portfolio accounting. Its central design decision is to separate order-generation policies from market execution: researchers define how investors decide to trade, while the framework processes orders, records transactions, and updates cash and asset positions. This separation enables controlled experiments with alternative behavioral assumptions under a shared trading mechanism. MercadoLab targets computational economics, financial microstructure research, and research-oriented teaching. The software is distributed under the MIT license, requires Python 3.11 or later, and has no mandatory third-party runtime dependencies [@SanchesDeJesus2026].
+MercadoLab is an open-source Python framework for constructing agent-based artificial financial market scenarios. It combines a discrete-time simulation interface with a central limit order book for each registered asset, price-time priority, partial trade execution, and explicit portfolio accounting. Its central design decision is to separate order-generation policies from market execution: researchers define how investors decide to trade, while the framework processes orders, records transactions, and updates cash and asset positions. This separation enables controlled experiments with alternative behavioral assumptions under a shared trading mechanism. MercadoLab targets computational economics, financial microstructure research, and research-oriented teaching. The software is distributed under the MIT license, requires Python 3.11 or later, and has no mandatory third-party runtime dependencies [@MauricioSanchesDeJesus2026].
 
 # Statement of need
 
