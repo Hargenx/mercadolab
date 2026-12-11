@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mercadolab"
 version = "0.2.0"
-description = "Framework em Python para criação de cenários de mercados artificiais baseados em agentes."
+description = "Python framework for constructing agent-based artificial financial market scenarios."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -59,16 +59,20 @@ packages = ["src/mercadolab"]
 exclude = [
   "src/mercadolab/tests/**"
 ]
-
 [tool.hatch.build.targets.sdist]
 include = [
   "src/mercadolab/**",
   "README.md",
+  "README.pt-BR.md",
   "CHANGELOG.md",
   "CITATION.cff",
   "CODE_OF_CONDUCT.md",
+  "CODE_OF_CONDUCT.pt-BR.md",
   "CONTRIBUTING.md",
+  "CONTRIBUTING.pt-BR.md",
   "SECURITY.md",
+  "SECURITY.pt-BR.md",
+  "docs/**",
   "LICENSE*",
   "pyproject.toml",
   "requirements.txt"
