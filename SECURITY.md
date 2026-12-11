@@ -1,102 +1,40 @@
-# Política de Segurança — MercadoLab
+# Security Policy — MercadoLab
 
-## Versões suportadas
+[English](SECURITY.md) | [Português (Brasil)](SECURITY.pt-BR.md)
 
-O MercadoLab requer Python 3.11 ou superior.
+## Supported versions
 
-O projeto ainda não possui uma versão publicada no PyPI. Durante esta fase de desenvolvimento, o suporte de segurança considera apenas o estado atual da branch `main` do repositório oficial.
+MercadoLab requires Python 3.11 or later. The project is not yet published on PyPI. During this development phase, security support covers only the current state of the official repository's `main` branch. Old commits, forks, experimental versions and discontinued branches do not receive security fixes.
 
-Instalações baseadas em commits antigos, forks, versões experimentais ou ramos descontinuados não recebem correções de segurança.
+## Threat model
 
----
+MercadoLab is primarily intended for research, teaching and computational experimentation. Its core does not automatically perform network communication, external persistence, remote code loading, privileged system calls or reading of user-supplied files. Scenarios and extensions may use files, optional libraries or external integrations; their security also depends on the user's code and dependencies. The core's principal risk surface concerns input validation, simulation-state consistency and resource consumption.
 
-## Modelo de ameaça
+## Potential vulnerabilities
 
-O MercadoLab é uma framework voltada principalmente a pesquisa, ensino e experimentação computacional.
+Report invalid orders or values that compromise simulation state; inconsistencies among orders, trades, cash and positions; bypasses of financial or trading validation; uncontrolled memory or processing caused by crafted inputs; unintended data exposure; vulnerabilities in distributed mandatory or optional dependencies; and ambiguous public contracts that allow undocumented unsafe behaviour.
 
-O núcleo não realiza automaticamente:
+Problems caused solely by user-written strategies, scenarios or integrations are not necessarily core vulnerabilities. Missing validation or incorrect public contracts should nevertheless be reported.
 
-- comunicação de rede;
-- persistência externa;
-- carregamento remoto de código;
-- chamadas privilegiadas ao sistema;
-- leitura de arquivos fornecidos pelo usuário.
+## Reporting vulnerabilities
 
-Cenários e extensões construídos sobre a framework podem utilizar arquivos, bibliotecas opcionais ou integrações externas. Nesses casos, a segurança também depende do código e das dependências adicionadas pelo usuário.
+Do not disclose potential vulnerabilities in public issues. Prefer the private reporting channel at <https://github.com/Hargenx/mercadolab/security/advisories>. If **Report a vulnerability** is unavailable, email <raphael.mauricio@gmail.com>.
 
-A superfície de risco mais relevante para o núcleo está relacionada à validação de entradas, à consistência do estado da simulação e ao consumo de recursos.
+Include, when possible:
 
----
+- a description and potential impact;
+- the declared version (`pip show mercadolab`);
+- the commit (`git rev-parse HEAD`);
+- Python version and operating system;
+- a minimal example or reproduction steps;
+- required conditions and known mitigation options.
 
-## Vulnerabilidades possíveis neste contexto
+Do not include credentials, tokens, unnecessary personal data or confidential information.
 
-Comportamentos que devem ser reportados incluem:
+## Disclosure policy
 
-- aceitação de ordens ou valores inválidos que comprometam o estado da simulação;
-- inconsistências entre ordens, transações, caixa e posições;
-- possibilidade de contornar validações patrimoniais ou de negociação;
-- consumo descontrolado de memória ou processamento causado por entradas especialmente construídas;
-- exposição involuntária de dados pelo núcleo;
-- vulnerabilidades em dependências obrigatórias ou opcionais distribuídas pelo projeto;
-- contratos públicos ambíguos que permitam comportamentos inseguros não documentados.
+The maintainer handles reports through initial acknowledgement within 14 business days, impact assessment and reproduction, requests for further information if needed, preparation and validation of a fix or mitigation, and coordinated disclosure after a fix is available. For reproducible issues requiring a project change, the target is 15–45 business days for a fix or mitigation, subject to complexity, impact and maintainer availability. Please keep technical details private until coordinated disclosure. Confirmed vulnerabilities may be documented in GitHub Security Advisories, `CHANGELOG.md` and corrected release notes.
 
-Problemas causados exclusivamente por estratégias, cenários ou integrações externas escritos pelo usuário não são, por si só, vulnerabilidades do núcleo. Ainda assim, falhas provocadas por validações ausentes ou contratos públicos incorretos devem ser reportadas.
+## Final notes
 
----
-
-## Como reportar vulnerabilidades
-
-Não publique detalhes de uma possível vulnerabilidade em uma Issue pública.
-
-Use preferencialmente o canal de denúncia privada do GitHub:
-
-<https://github.com/Hargenx/mercadolab/security/advisories>
-
-Se o botão **Report a vulnerability** não estiver disponível, envie o relato por e-mail:
-
-<raphael.mauricio@gmail.com>
-
-Inclua, quando possível:
-
-- descrição do comportamento e do possível impacto;
-- versão declarada do MercadoLab, obtida com `pip show mercadolab`;
-- commit utilizado, obtido com `git rev-parse HEAD`;- versão do Python;
-- sistema operacional;
-- exemplo mínimo ou passos para reprodução;
-- condições necessárias para que o problema ocorra;
-- possíveis medidas de mitigação já identificadas.
-
-Não inclua credenciais, tokens, dados pessoais ou informações confidenciais desnecessárias no relato.
-
----
-
-## Política de divulgação
-
-Os relatos serão tratados pelo mantenedor do projeto seguindo este fluxo:
-
-1. confirmação inicial do recebimento em até 14 dias úteis;
-2. análise do impacto e tentativa de reprodução;
-3. solicitação de informações adicionais, quando necessária;
-4. preparação e validação de uma correção ou mitigação;
-5. divulgação coordenada após a disponibilização da correção.
-
-Quando o problema for reproduzido e exigir alteração no projeto, a meta é disponibilizar uma correção ou mitigação entre 15 e 45 dias úteis. Esse prazo pode variar conforme a complexidade, o impacto e a disponibilidade do mantenedor.
-
-Até a divulgação coordenada, solicita-se que os detalhes técnicos não sejam publicados em canais abertos.
-
-Vulnerabilidades confirmadas poderão ser documentadas em:
-
-- GitHub Security Advisories;
-- `CHANGELOG.md`;
-- notas da versão corrigida.
-
----
-
-## Notas finais
-
-MercadoLab não é um sistema crítico de produção.
-É uma ferramenta voltada principalmente à pesquisa, ensino e experimentação computacional.
-
-Ainda assim, clareza contratual, previsibilidade e rastreabilidade continuam sendo importantes.
-
-Obrigado por colaborar para manter este projeto seguro e confiável.
+MercadoLab is not a mission-critical production system. It is primarily a research, teaching and experimentation tool. Clear contracts, predictability and traceability nevertheless remain important. Thank you for helping keep the project secure and reliable.
