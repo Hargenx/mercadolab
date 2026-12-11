@@ -1,79 +1,39 @@
-# Código de Conduta — MercadoLab
+# Code of Conduct — MercadoLab
 
-## Propósito
+[English](CODE_OF_CONDUCT.md) | [Português (Brasil)](CODE_OF_CONDUCT.pt-BR.md)
 
-MercadoLab é um artefato metodológico voltado para pesquisa formal em mercados artificiais, ABM e dinâmica de preços.  
-A comunidade deste projeto deve refletir padrões de conduta compatíveis com pesquisa acadêmica séria — transparência, verificabilidade, rigor, respeito e cooperação.
+## Purpose
 
-Este documento estabelece normas mínimas para interação, colaboração e comunicação dentro do ecossistema MercadoLab (Issues, PRs, Discussions, extensões, documentação e atividades relacionadas).
+MercadoLab is a methodological research artefact for artificial markets, agent-based modelling and price dynamics. Its community should reflect the standards of serious academic research: transparency, verifiability, rigour, respect and cooperation. This document defines minimum standards for interactions, collaboration and communication in issues, pull requests, discussions, extensions, documentation and related activities.
 
-## Princípios
+## Principles
 
-1) Rigor acadêmico  
-   Dados, argumentos e propostas devem ser sustentados por lógica e evidência técnica.  
-   Em caso de divergência, o critério é o rigor — não a hierarquia pessoal.
+1. **Academic rigour:** support data, arguments and proposals with logic and technical evidence. Resolve disagreements on merit rather than personal hierarchy.
+2. **Reproducibility:** contributions should strengthen the ability to reproduce results.
+3. **Methodological clarity:** the project does not prescribe an economic theory or agent strategy. Proposals should not make the supplied microstructure mandatory for every possible extension or undermine the framework's behavioural neutrality.
+4. **Respect and courtesy:** technical proposals may be rejected; people must always be treated with respect.
+5. **Accountability for technical claims:** claims should be verifiable, testable and measurable where applicable.
 
-2) Reprodutibilidade  
-   Contribuições devem buscar aumentar, não reduzir, a capacidade de reprodução de resultados.
+## Expected behaviour
 
-3) Clareza metodológica  
-   O projeto não tutela teoria.  
-   O núcleo do framework não deve impor uma microestrutura única como comportamento obrigatório.  
-   Propostas não devem comprometer a neutralidade epistemológica do framework.
+Criticise technical decisions, not people. Supply benchmarks for significant optimisations. Provide sufficient context for questions and proposals. Respond patiently and objectively.
 
-4) Respeito e cordialidade  
-   Propostas técnicas podem ser rejeitadas.  
-   Pessoas não são rejeitadas.
+## Unacceptable behaviour
 
-5) Responsabilidade sobre afirmações técnicas  
-   Afirmações devem ser verificáveis, testáveis e — quando aplicável — mensuráveis.
+Personal attacks; appeals to authority without evidence; attempts to impose a mandatory microstructure on all scenarios or extensions; offensive, discriminatory or hostile content; sabotage, trolling or deliberate disruption; and unjustified or untested changes to critical execution paths.
 
-## Comportamentos Esperados
+## Conflict resolution
 
-- Criticar decisões técnicas, nunca pessoas.  
-- Apresentar benchmarks quando propor otimizações relevantes.  
-- Encaminhar perguntas e propostas com contexto suficiente.  
-- Responder com paciência e máxima objetividade.
+Use empirical evidence (benchmarks, tests, performance measurements), formal argument and explicit consensus. In the absence of consensus, the repository maintainer makes the final decision. Pull requests may be closed as “won't merge” with a technical explanation.
 
-## Comportamentos Inaceitáveis
+## Reporting violations
 
-- ataques pessoais  
-- “argumentos de autoridade” sem evidências  
-- tentativas de impor microestrutura ao core  
-- conteúdo ofensivo, preconceituoso ou hostil  
-- sabotagem, trolling ou ruído deliberado  
-- PRs sem justificativa ou sem testes que alterem a hot-path
+Report violations directly to the maintainer at <raphael.mauricio@gmail.com>.
 
-## Resolução de Conflitos
+## Consequences
 
-Conflitos técnicos devem ser resolvidos com:
+Formal warnings, closure of issues or pull requests during a restriction period, temporary participation restrictions, and permanent bans in cases of serious repeated misconduct.
 
-1. evidência empírica (benchmarks, testes, perf)  
-2. argumentação formal  
-3. consenso explícito
+## Final note
 
-Quando não houver consenso:
-
-- a decisão final cabe ao(à) mantenedor(a) do repositório;
-- PRs podem ser fechados com “won’t merge” mediante explicação técnica.
-
-## Relato de Violações
-
-Violações deste Código de Conduta devem ser relatadas por e-mail diretamente ao mantenedor:
-
-<raphael.mauricio@gmail.com>
-
-## Consequências
-
-- advertência formal  
-- encerramento de Issues / PRs durante o período de bloqueio  
-- limitação temporária de participação  
-- banimento permanente em caso de reincidência grave
-
-## Nota Final
-
-MercadoLab existe para facilitar ciência.  
-Todas as interações neste projeto devem aumentar clareza, não obscurecer.
-
-Comunidade científica não é plateia — é coautoria.  
-Ajude a preservar este padrão.
+MercadoLab exists to facilitate science. Interactions should increase clarity, not obscure it. A scientific community is built through active collaboration, not passive spectatorship. Help preserve this standard.
